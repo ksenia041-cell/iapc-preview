@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корпоративний коучинг та програми для НГО | Міжнародна Академія Професійного Коучингу</title>
+    <meta name="description" content="Executive coaching, leadership development, team coaching для бізнесу. Resilience-програми для НГО. 150+ сертифікованих коучів ICF.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .page { display: none; }
+        .page.active { display: block; }
+        html { scroll-behavior: smooth; }
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #f59e0b;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .gradient-hero { background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1e3a5f 100%); }
+        .gradient-overlay { background: linear-gradient(180deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.7) 100%); }
+    </style>
+</head>
+<body class="bg-white text-slate-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold text-slate-800 leading-tight">Міжнародна Академія</span>
+                        <span class="text-sm text-amber-600 font-medium">Професійного Коучингу</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="showPage('home'); return false;" class="nav-link text-slate-700 hover:text-slate-900 font-medium" data-page="home">Головна</a>
+                    <a href="#" onclick="showPage('business'); return false;" class="nav-link text-slate-700 hover:text-slate-900 font-medium" data-page="business">Для бізнесу</a>
+                    <a href="#" onclick="showPage('ngo'); return false;" class="nav-link text-slate-700 hover:text-slate-900 font-medium" data-page="ngo">Для НГО & Impact</a>
+                    <a href="#" onclick="showPage('speaker'); return false;" class="nav-link text-slate-700 hover:text-slate-900 font-medium" data-page="speaker">Запросити спікера</a>
+                    <a href="#" onclick="showPage('home'); scrollToFooter(); return false;" class="bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-lg font-medium transition-colors">Контакти</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu(); return false;" class="block py-2 text-slate-700 font-medium">Головна</a>
+                <a href="#" onclick="showPage('business'); toggleMobileMenu(); return false;" class="block py-2 text-slate-700 font-medium">Для бізнесу</a>
+                <a href="#" onclick="showPage('ngo'); toggleMobileMenu(); return false;" class="block py-2 text-slate-700 font-medium">Для НГО & Impact</a>
+                <a href="#" onclick="showPage('speaker'); toggleMobileMenu(); return false;" class="block py-2 text-slate-700 font-medium">Запросити спікера</a>
+                <a href="#" onclick="scrollToFooter(); toggleMobileMenu(); return false;" class="block py-2 text-amber-600 font-medium">Контакти</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="page-home" class="page active">
+        <!-- Hero Section -->
+        <section class="gradient-hero min-h-screen flex items-center pt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="max-w-4xl">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                        Системний коучинговий партнер для організацій, які розвивають людей
+                    </h1>
+                    <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+                        Міжнародна Академія Професійного Коучингу — executive coaching, leadership development, командний коучинг та wellbeing-програми для бізнесу та impact-сектору
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                        <button onclick="showPage('business')" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:shadow-lg hover:shadow-amber-500/25">
+                            Для бізнесу
+                        </button>
+                        <button onclick="showPage('ngo')" class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:shadow-lg hover:shadow-teal-600/25">
+                            Для НГО & Impact
+                        </button>
+                    </div>
+                    <button onclick="showPage('speaker')" class="text-slate-300 hover:text-white font-medium inline-flex items-center gap-2 transition-colors">
+                        <span>Запросити спікера на івент</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-6">Хто ми</h2>
+                    <p class="text-lg text-slate-600 leading-relaxed mb-4">
+                        Міжнародна Академія Професійного Коучингу працює з 2018 року. Ми — найбільша українська школа коучингу за стандартами ICF з командою 150+ професійних коучів.
+                    </p>
+                    <p class="text-lg text-slate-600 leading-relaxed mb-4">
+                        Наші засновниці — Ірма Стецько та Наталя Кушнаренко — перші коучі в Україні, які отримали найвищу кваліфікацію ICF Master Certified Coach (MCC).
+                    </p>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        У 2024 році Академія отримала нагороду Ukrainian Business Award як найкраща школа з навчання коучингу в Україні.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-slate-50 rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl font-bold text-amber-500 mb-2">150+</div>
+                        <div class="text-slate-600">професійних коучів у команді</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl font-bold text-amber-500 mb-2">7 років</div>
+                        <div class="text-slate-600">досвіду системної роботи</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl font-bold text-amber-500 mb-2">5000+</div>
+                        <div class="text-slate-600">безкоштовних сесій під час війни</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-6 text-center card-hover">
+                        <div class="text-4xl font-bold text-amber-500 mb-2">MCC ICF</div>
+                        <div class="text-slate-600">найвища кваліфікація засновниць</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who We Help Section -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12 text-center">Кому ми допомагаємо</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Business Card -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm card-hover border border-slate-100">
+                        <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">Для бізнесу</h3>
+                        <p class="text-slate-600 mb-4">
+                            CEO, власники, HR-директори, керівники команд. Компанії, які інвестують у людей, щоб досягати бізнес-результатів.
+                        </p>
+                        <p class="text-slate-700 font-medium mb-6">
+                            <span class="text-amber-600">Рішення:</span> Executive coaching, leadership development, team coaching, corporate wellbeing, побудова коучингової культури.
+                        </p>
+                        <button onclick="showPage('business')" class="inline-flex items-center gap-2 text-amber-600 hover:text-amber-700 font-semibold transition-colors">
+                            Дізнатися більше
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- NGO Card -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm card-hover border border-slate-100">
+                        <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">Для НГО & Impact</h3>
+                        <p class="text-slate-600 mb-4">
+                            Благодійні фонди, громадські організації, міжнародні місії, донори та грантові програми. Ті, хто створює зміни.
+                        </p>
+                        <p class="text-slate-700 font-medium mb-6">
+                            <span class="text-teal-600">Рішення:</span> Resilience-програми для команд, коучинг для лідерів НГО, супровід донорських програм.
+                        </p>
+                        <button onclick="showPage('ngo')" class="inline-flex items-center gap-2 text-teal-600 hover:text-teal-700 font-semibold transition-colors">
+                            Дізнатися більше
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12 text-center">Чому організації обирають працювати з нами</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Міжнародний стандарт ICF</h3>
+                        <p class="text-slate-600">Усі наші коучі сертифіковані за стандартами International Coaching Federation — найвищий світовий стандарт якості коучингу.</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Команда 150+ коучів</h3>
+                        <p class="text-slate-600">Можемо забезпечити масштабні програми: від індивідуального executive coaching до коучингової підтримки сотень співробітників.</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Перші MCC в Україні</h3>
+                        <p class="text-slate-600">Засновниці Академії — Ірма Стецько та Наталя Кушнаренко — мають найвищу кваліфікацію ICF та 20+ років досвіду.</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Доведений impact-досвід</h3>
+                        <p class="text-slate-600">5000+ безкоштовних коучингових сесій під час війни. Ми знаємо, як працювати з людьми в складних умовах.</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Системний підхід</h3>
+                        <p class="text-slate-600">Ми не просто проводимо сесії. Ми будуємо програми з вимірюваними результатами та довготривалим ефектом.</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Партнерство, не послуга</h3>
+                        <p class="text-slate-600">Ми стаємо частиною вашої команди на час проєкту. Нам важливий ваш результат, не кількість годин.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Нам довіряють</h2>
+                    <p class="text-lg text-slate-600">Працюємо з українськими та міжнародними компаніями, НГО, донорськими програмами</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
+                    <div class="bg-white rounded-xl p-6 h-20 flex items-center justify-center shadow-sm">
+                        <span class="text-slate-400 font-medium">Логотип 1</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 h-20 flex items-center justify-center shadow-sm">
+                        <span class="text-slate-400 font-medium">Логотип 2</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 h-20 flex items-center justify-center shadow-sm">
+                        <span class="text-slate-400 font-medium">Логотип 3</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 h-20 flex items-center justify-center shadow-sm">
+                        <span class="text-slate-400 font-medium">Логотип 4</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 h-20 flex items-center justify-center shadow-sm">
+                        <span class="text-slate-400 font-medium">Логотип 5</span>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 h-20 flex items-center justify-center shadow-sm">
+                        <span class="text-slate-400 font-medium">Логотип 6</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 gradient-hero">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Готові обговорити вашу задачу?</h2>
+                <p class="text-xl text-slate-300 mb-10">
+                    Розкажіть про ваші виклики — ми запропонуємо рішення, яке працюватиме саме для вас.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToFooter()" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:shadow-lg">
+                        Замовити консультацію
+                    </button>
+                    <button onclick="showPage('speaker')" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                        Запросити спікера
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== BUSINESS PAGE ==================== -->
+    <div id="page-business" class="page">
+        <!-- Hero -->
+        <section class="gradient-hero pt-32 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+                        Коучинг як інструмент бізнес-результату
+                    </h1>
+                    <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+                        Розвиваємо лідерів, команди та культуру компаній, які хочуть рости через людей. Executive coaching, leadership development, team coaching та wellbeing-програми.
+                    </p>
+                    <button onclick="document.getElementById('business-form').scrollIntoView({behavior: 'smooth'})" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:shadow-lg hover:shadow-amber-500/25">
+                        Обговорити вашу задачу
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenges -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Знайомі ці виклики?</h2>
+                
+                <div class="grid md:grid-cols-2 gap-4 mb-10">
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-2 h-2 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Керівники перевантажені операційкою і не встигають розвивати команду</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-2 h-2 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Талановиті спеціалісти йдуть, бо не бачать росту</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-2 h-2 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Нові керівники буксують у переході від експерта до менеджера</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-2 h-2 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Команда працює як "сило" — кожен сам по собі</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-2 h-2 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Стратегічні рішення відкладаються через невизначеність</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-2 h-2 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Вигорання ключових людей стає системною проблемою</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-2 h-2 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Культура компанії не встигає за ростом бізнесу</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors">
+                        <div class="w-2 h-2 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Зміни впроваджуються важко, є опір</p>
+                    </div>
+                </div>
+                
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6">
+                    <p class="text-lg text-slate-700">
+                        <span class="font-semibold">Якщо хоча б 2-3 пункти про вас</span> — давайте поговоримо. Ми допомагаємо компаніям вирішувати ці виклики системно.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Як ми допомагаємо бізнесу</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm card-hover border border-slate-100">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Executive & Leadership Coaching</h3>
+                        <p class="text-amber-600 font-medium mb-4">Індивідуальний коучинг для керівників усіх рівнів</p>
+                        <p class="text-slate-600 mb-6">
+                            Простір для того, щоб думати стратегічно з партнером, який не має прихованої агенди. Для CEO, C-level, власників бізнесу та middle-менеджменту.
+                        </p>
+                        <div class="mb-6">
+                            <p class="font-semibold text-slate-800 mb-3">Що отримуєте:</p>
+                            <ul class="space-y-2 text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Якісніші рішення в умовах невизначеності
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Розвиток лідерського стилю
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Баланс результату та людяності
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Робота з командою через себе
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4">Формат: Індивідуальні сесії, 6-12 місяців, коуч рівня PCC/MCC ICF</p>
+                        <button onclick="document.getElementById('business-form').scrollIntoView({behavior: 'smooth'})" class="text-amber-600 hover:text-amber-700 font-semibold inline-flex items-center gap-2">
+                            Дізнатися більше <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm card-hover border border-slate-100">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Leadership Development Program</h3>
+                        <p class="text-amber-600 font-medium mb-4">Розвиток лідерського потенціалу для груп керівників</p>
+                        <p class="text-slate-600 mb-6">
+                            Програми для кадрового резерву, high-potential співробітників, нових керівників. Інвестиція в людей, яка залишається в компанії.
+                        </p>
+                        <div class="mb-6">
+                            <p class="font-semibold text-slate-800 mb-3">Що отримуєте:</p>
+                            <ul class="space-y-2 text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Підготовка наступного покоління лідерів
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Єдина управлінська мова в компанії
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Зменшення залежності від "зіркових" менеджерів
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Retention через розвиток
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4">Формат: Групові воркшопи + індивідуальний коучинг, 3-6 місяців</p>
+                        <button onclick="document.getElementById('business-form').scrollIntoView({behavior: 'smooth'})" class="text-amber-600 hover:text-amber-700 font-semibold inline-flex items-center gap-2">
+                            Дізнатися більше <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm card-hover border border-slate-100">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Team & Strategic Sessions</h3>
+                        <p class="text-amber-600 font-medium mb-4">Командний коучинг, стратегічні сесії, фасилітація</p>
+                        <p class="text-slate-600 mb-6">
+                            Для управлінських команд, проєктних груп, команд після змін. Команда, яка домовляється — команда, яка перемагає.
+                        </p>
+                        <div class="mb-6">
+                            <p class="font-semibold text-slate-800 mb-3">Що отримуєте:</p>
+                            <ul class="space-y-2 text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Спільне бачення та узгоджені цілі
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Прозора комунікація замість "сайло"
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Вирішення прихованих конфліктів
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Швидші та якісніші рішення
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4">Формат: Стратегічні сесії (1-2 дні) або серія командних сесій</p>
+                        <button onclick="document.getElementById('business-form').scrollIntoView({behavior: 'smooth'})" class="text-amber-600 hover:text-amber-700 font-semibold inline-flex items-center gap-2">
+                            Дізнатися більше <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Card 4 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm card-hover border border-slate-100">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Coaching Culture & Wellbeing</h3>
+                        <p class="text-amber-600 font-medium mb-4">Системні проєкти для зрілих компаній</p>
+                        <p class="text-slate-600 mb-6">
+                            Впровадження коучингової культури, розвиток внутрішніх коуч-компетенцій керівників, програми стійкості та wellbeing.
+                        </p>
+                        <div class="mb-6">
+                            <p class="font-semibold text-slate-800 mb-3">Що отримуєте:</p>
+                            <ul class="space-y-2 text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Перехід від директивного до партнерського управління
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Leader as Coach модель
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Системна підтримка ментального здоров'я
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Довготривала зміна культури
+                                </li>
+                            </ul>
+                        </div>
+                        <p class="text-sm text-slate-500 mb-4">Формат: Стратегічний проєкт 6-12 місяців, навчання + супровід</p>
+                        <button onclick="document.getElementById('business-form').scrollIntoView({behavior: 'smooth'})" class="text-amber-600 hover:text-amber-700 font-semibold inline-flex items-center gap-2">
+                            Дізнатися більше <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How We Work -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Як виглядає співпраця</h2>
+                
+                <div class="relative">
+                    <div class="hidden md:block absolute left-8 top-8 bottom-8 w-0.5 bg-amber-200"></div>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center text-white text-xl font-bold relative z-10">1</div>
+                            <div class="pt-3">
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">Знайомство та діагностика</h3>
+                                <p class="text-slate-600">Безкоштовна консультація. Слухаємо ваші виклики, задаємо питання, розбираємося в контексті.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center text-white text-xl font-bold relative z-10">2</div>
+                            <div class="pt-3">
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">Пропозиція рішення</h3>
+                                <p class="text-slate-600">Готуємо програму під ваші задачі. Не шаблон — індивідуальне рішення з урахуванням вашої культури та обмежень.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center text-white text-xl font-bold relative z-10">3</div>
+                            <div class="pt-3">
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">Підбір коучів</h3>
+                                <p class="text-slate-600">Підбираємо коучів за спеціалізацією, досвідом, стилем. Ви знайомитесь і обираєте.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center text-white text-xl font-bold relative z-10">4</div>
+                            <div class="pt-3">
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">Реалізація програми</h3>
+                                <p class="text-slate-600">Працюємо системно. Регулярні check-in з HR/замовником, адаптація за потреби.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center text-white text-xl font-bold relative z-10">5</div>
+                            <div class="pt-3">
+                                <h3 class="text-xl font-bold text-slate-800 mb-2">Оцінка результатів</h3>
+                                <p class="text-slate-600">Вимірюємо прогрес. Даємо рекомендації для наступних кроків.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cases -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Результати наших клієнтів</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                        <div class="text-amber-600 font-semibold mb-2">IT-компанія, 500+ співробітників</div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">Розвиток middle-менеджменту, підготовка кадрового резерву</h3>
+                        <p class="text-slate-600 mb-4 text-sm">Leadership Development Program для 24 керівників, 6 місяців</p>
+                        <div class="border-t border-slate-100 pt-4">
+                            <p class="font-semibold text-slate-800 mb-2">Результат:</p>
+                            <ul class="text-sm text-slate-600 space-y-1">
+                                <li>• 85% учасників отримали підвищення протягом року</li>
+                                <li>• Зниження плинності на 30%</li>
+                                <li>• Впровадження регулярних 1-1</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                        <div class="text-amber-600 font-semibold mb-2">Виробнича компанія</div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">Підтримка CEO в період масштабної трансформації</h3>
+                        <p class="text-slate-600 mb-4 text-sm">Executive coaching, 12 місяців</p>
+                        <div class="border-t border-slate-100 pt-4">
+                            <p class="font-semibold text-slate-800 mb-2">Результат:</p>
+                            <ul class="text-sm text-slate-600 space-y-1">
+                                <li>• Успішна реструктуризація без втрати ключових людей</li>
+                                <li>• 3 людини виросли до C-level</li>
+                                <li>• Баланс результату та культури</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                        <div class="text-amber-600 font-semibold mb-2">Рітейл</div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">Вирішення конфліктів в управлінській команді</h3>
+                        <p class="text-slate-600 mb-4 text-sm">Командний коучинг + стратегічна сесія</p>
+                        <div class="border-t border-slate-100 pt-4">
+                            <p class="font-semibold text-slate-800 mb-2">Результат:</p>
+                            <ul class="text-sm text-slate-600 space-y-1">
+                                <li>• Відкрита розмова про "слонів у кімнаті"</li>
+                                <li>• Узгоджені пріоритети на рік</li>
+                                <li>• Нові домовленості про комунікацію</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Хто буде з вами працювати</h2>
+                <p class="text-lg text-slate-600 mb-12 max-w-3xl">
+                    Усі коучі Академії — сертифіковані професіонали ICF з досвідом роботи в бізнесі. Ми підбираємо коуча під вашу задачу: за спеціалізацією, галузевим досвідом, стилем роботи.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-slate-50 rounded-2xl p-8 flex gap-6">
+                        <div class="w-24 h-24 bg-slate-200 rounded-xl flex-shrink-0 flex items-center justify-center text-slate-400">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Ірма Стецько</h3>
+                            <p class="text-amber-600 font-medium mb-3">MCC ICF, співзасновниця Академії</p>
+                            <p class="text-slate-600 text-sm">Перша MCC ICF в Україні. 20+ років у коучингу та розвитку лідерів. Executive coach для власників бізнесу та CEO.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50 rounded-2xl p-8 flex gap-6">
+                        <div class="w-24 h-24 bg-slate-200 rounded-xl flex-shrink-0 flex items-center justify-center text-slate-400">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Наталя Кушнаренко</h3>
+                            <p class="text-amber-600 font-medium mb-3">MCC ICF, співзасновниця Академії</p>
+                            <p class="text-slate-600 text-sm">Перша MCC ICF в Україні. Експертка в leadership development та побудові коучингової культури в організаціях.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-slate-600 text-center">
+                    У команді Академії — 150+ коучів різних спеціалізацій. Для масштабних програм формуємо проєктну команду під ваші потреби.
+                </p>
+            </div>
+        </section>
+
+        <!-- Form -->
+        <section id="business-form" class="py-20 bg-slate-800">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 text-center">Давайте обговоримо вашу задачу</h2>
+                <p class="text-lg text-slate-300 mb-10 text-center">
+                    Залиште заявку — ми зв'яжемося протягом одного робочого дня, щоб зрозуміти ваш запит і запропонувати варіанти.
+                </p>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'business')">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Ім'я *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Компанія *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Посада *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Email *</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Телефон</label>
+                        <input type="tel" class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Що хочете обговорити? *</label>
+                        <textarea required rows="4" class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Як ви про нас дізналися?</label>
+                        <select class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white focus:outline-none focus:border-amber-500">
+                            <option value="">Оберіть варіант</option>
+                            <option value="google">Google</option>
+                            <option value="recommendation">Рекомендація</option>
+                            <option value="social">Соцмережі</option>
+                            <option value="event">Івент</option>
+                            <option value="other">Інше</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                        Надіслати заявку
+                    </button>
+                </form>
+                
+                <p class="text-sm text-slate-400 mt-6 text-center">
+                    Або напишіть нам напряму: <a href="mailto:corporate@coaching-academy.com.ua" class="text-amber-400 hover:text-amber-300">corporate@coaching-academy.com.ua</a>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== NGO PAGE ==================== -->
+    <div id="page-ngo" class="page">
+        <!-- Hero -->
+        <section class="bg-gradient-to-br from-teal-800 via-teal-900 to-slate-900 pt-32 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+                        Підтримка для тих, хто підтримує інших
+                    </h1>
+                    <p class="text-xl text-teal-100 mb-10 leading-relaxed">
+                        Коучингові програми для команд НГО, благодійних фондів, гуманітарних місій та соціальних лідерів. Resilience, leadership, wellbeing — щоб ви могли продовжувати змінювати світ.
+                    </p>
+                    <button onclick="document.getElementById('ngo-form').scrollIntoView({behavior: 'smooth'})" class="bg-white hover:bg-teal-50 text-teal-800 px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                        Обговорити співпрацю
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Experience -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Ми знаємо, як це — працювати в impact-секторі</h2>
+                <p class="text-lg text-slate-600 mb-12 max-w-3xl">
+                    З початку повномасштабного вторгнення Академія реалізувала масштабні волонтерські ініціативи. Ми на практиці знаємо виклики, з якими стикаються команди НГО та соціальні лідери.
+                </p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-teal-50 rounded-2xl p-6 border border-teal-100">
+                        <div class="text-3xl font-bold text-teal-600 mb-2">5000+</div>
+                        <div class="font-semibold text-slate-800 mb-2">безкоштовних сесій</div>
+                        <p class="text-sm text-slate-600">Проєкт "Підтримка населення України" — найбільша волонтерська коучингова ініціатива в країні</p>
+                    </div>
+                    <div class="bg-teal-50 rounded-2xl p-6 border border-teal-100">
+                        <div class="text-3xl font-bold text-teal-600 mb-2">ICF</div>
+                        <div class="font-semibold text-slate-800 mb-2">Партнерство з ICF Ukraine</div>
+                        <p class="text-sm text-slate-600">Спільні програми підтримки для українців</p>
+                    </div>
+                    <div class="bg-teal-50 rounded-2xl p-6 border border-teal-100">
+                        <div class="text-3xl font-bold text-teal-600 mb-2">DTEK</div>
+                        <div class="font-semibold text-slate-800 mb-2">Synergy, Women Leaders</div>
+                        <p class="text-sm text-slate-600">Участь у національних програмах розвитку лідерства</p>
+                    </div>
+                    <div class="bg-teal-50 rounded-2xl p-6 border border-teal-100">
+                        <div class="text-3xl font-bold text-teal-600 mb-2">24/7</div>
+                        <div class="font-semibold text-slate-800 mb-2">Досвід роботи в кризі</div>
+                        <p class="text-sm text-slate-600">Знаємо, як підтримувати людей, коли "все горить"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenges -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Виклики, які ми розуміємо</h2>
+                
+                <div class="grid md:grid-cols-2 gap-4 mb-10">
+                    <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                        <div class="w-2 h-2 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Вигорання команди — люди працюють на межі, але не можуть зупинитися</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                        <div class="w-2 h-2 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Вторинна травматизація — ваша робота передбачає постійний контакт з болем інших</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                        <div class="w-2 h-2 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Висока плинність — найкращі люди йдуть, бо не витримують</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                        <div class="w-2 h-2 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Лідерська ізоляція — керівникам НГО немає з ким поговорити "на рівних"</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                        <div class="w-2 h-2 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Складні стейкхолдери — баланс між донорами, бенефіціарами, командою</p>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                        <div class="w-2 h-2 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                        <p class="text-lg text-slate-700">Масштабування без втрати себе — як рости і не вигоріти</p>
+                    </div>
+                </div>
+                
+                <div class="bg-teal-100 border border-teal-200 rounded-2xl p-6 text-center">
+                    <p class="text-lg text-teal-800 font-medium">
+                        Ви не можете наливати з порожньої чашки. Ми допомагаємо її наповнити.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Як ми допомагаємо impact-сектору</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Resilience & Leadership for Impact</h3>
+                        <p class="text-teal-600 font-medium mb-4">Підтримка лідерів і команд НГО</p>
+                        <p class="text-slate-600 mb-6">
+                            Програми для тих, хто працює на передовій соціальних змін. Індивідуальний коучинг для лідерів, групова підтримка для команд, інструменти стійкості.
+                        </p>
+                        <div class="mb-6">
+                            <p class="font-semibold text-slate-800 mb-3">Для кого:</p>
+                            <ul class="text-slate-600 space-y-1 text-sm">
+                                <li>• Керівники НГО та БФ</li>
+                                <li>• Команди гуманітарних організацій</li>
+                                <li>• Соціальні підприємці</li>
+                                <li>• Активісти та лідери громад</li>
+                            </ul>
+                        </div>
+                        <div class="mb-6">
+                            <p class="font-semibold text-slate-800 mb-3">Формат:</p>
+                            <ul class="text-slate-600 space-y-1 text-sm">
+                                <li>• Індивідуальний коучинг для лідерів</li>
+                                <li>• Групові сесії для команд</li>
+                                <li>• Воркшопи з resilience</li>
+                                <li>• Ongoing support</li>
+                            </ul>
+                        </div>
+                        <button onclick="document.getElementById('ngo-form').scrollIntoView({behavior: 'smooth'})" class="text-teal-600 hover:text-teal-700 font-semibold inline-flex items-center gap-2">
+                            Дізнатися більше <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Коучинговий супровід грантових програм</h3>
+                        <p class="text-teal-600 font-medium mb-4">Для донорів та міжнародних організацій</p>
+                        <p class="text-slate-600 mb-6">
+                            Інтеграція коучингової підтримки у ваші програми. Підсилюємо ефект грантових ініціатив та забезпечуємо стійкість результатів.
+                        </p>
+                        <div class="mb-6">
+                            <p class="font-semibold text-slate-800 mb-3">Як це працює:</p>
+                            <ul class="text-slate-600 space-y-1 text-sm">
+                                <li>• Коучинг для учасників/випускників програм</li>
+                                <li>• Підтримка лідерів організацій-бенефіціарів</li>
+                                <li>• Групові формати для когорт</li>
+                                <li>• Звітність та оцінка impact</li>
+                            </ul>
+                        </div>
+                        <div class="bg-teal-50 rounded-xl p-4 mb-6">
+                            <p class="text-sm text-teal-800">
+                                <strong>Чому це працює:</strong> Коучинг допомагає учасникам програм краще засвоїти знання, прийняти рішення, впровадити зміни — і зберегти результат після завершення гранту.
+                            </p>
+                        </div>
+                        <button onclick="document.getElementById('ngo-form').scrollIntoView({behavior: 'smooth'})" class="text-teal-600 hover:text-teal-700 font-semibold inline-flex items-center gap-2">
+                            Обговорити партнерство <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cooperation Formats -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Гнучкі формати співпраці</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 text-center">
+                        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Грантове фінансування</h3>
+                        <p class="text-slate-600">Ми маємо досвід роботи в рамках грантових програм. Можемо бути партнером у вашій заявці або підрядником у діючому проєкті.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 text-center">
+                        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Pro bono та знижки</h3>
+                        <p class="text-slate-600">Для невеликих НГО пропонуємо спеціальні умови. Обговорюємо індивідуально.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 text-center">
+                        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Комерційна співпраця</h3>
+                        <p class="text-slate-600">Для міжнародних організацій та великих БФ — повноцінні контракти на коучингові послуги.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center">З ким ми працювали</h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-slate-50 rounded-xl p-6 h-20 flex items-center justify-center">
+                        <span class="text-slate-400 font-medium">ICF Ukraine</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-6 h-20 flex items-center justify-center">
+                        <span class="text-slate-400 font-medium">DTEK</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-6 h-20 flex items-center justify-center">
+                        <span class="text-slate-400 font-medium">Women Leaders</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-6 h-20 flex items-center justify-center">
+                        <span class="text-slate-400 font-medium">Synergy</span>
+                    </div>
+                </div>
+                
+                <p class="text-center text-slate-600">
+                    ICF Ukraine • DTEK • Women Leaders • Synergy • та інші національні та міжнародні ініціативи
+                </p>
+            </div>
+        </section>
+
+        <!-- Form -->
+        <section id="ngo-form" class="py-20 bg-teal-800">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 text-center">Давайте поговоримо про вашу організацію</h2>
+                <p class="text-lg text-teal-100 mb-10 text-center">
+                    Розкажіть про ваші виклики та задачі — ми запропонуємо рішення, яке підійде саме вам.
+                </p>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'ngo')">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-teal-100 mb-2">Ім'я *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-teal-700 border border-teal-600 text-white placeholder-teal-300 focus:outline-none focus:border-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-teal-100 mb-2">Організація *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-teal-700 border border-teal-600 text-white placeholder-teal-300 focus:outline-none focus:border-white">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-teal-100 mb-2">Ваша роль *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-teal-700 border border-teal-600 text-white placeholder-teal-300 focus:outline-none focus:border-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-teal-100 mb-2">Email *</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg bg-teal-700 border border-teal-600 text-white placeholder-teal-300 focus:outline-none focus:border-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-teal-100 mb-2">Тип організації *</label>
+                        <select required class="w-full px-4 py-3 rounded-lg bg-teal-700 border border-teal-600 text-white focus:outline-none focus:border-white">
+                            <option value="">Оберіть варіант</option>
+                            <option value="ngo">НГО</option>
+                            <option value="bf">Благодійний фонд</option>
+                            <option value="international">Міжнародна організація</option>
+                            <option value="donor">Донор/Фонд</option>
+                            <option value="other">Інше</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-teal-100 mb-2">Що хочете обговорити? *</label>
+                        <textarea required rows="4" class="w-full px-4 py-3 rounded-lg bg-teal-700 border border-teal-600 text-white placeholder-teal-300 focus:outline-none focus:border-white"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-white hover:bg-teal-50 text-teal-800 px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                        Надіслати запит
+                    </button>
+                </form>
+                
+                <p class="text-sm text-teal-200 mt-6 text-center">
+                    Або напишіть нам: <a href="mailto:impact@coaching-academy.com.ua" class="text-white hover:text-teal-100">impact@coaching-academy.com.ua</a>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== SPEAKER PAGE ==================== -->
+    <div id="page-speaker" class="page">
+        <!-- Hero -->
+        <section class="gradient-hero pt-32 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+                        Запросіть спікера від Академії на ваш івент
+                    </h1>
+                    <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+                        Keynote-виступи, воркшопи, панельні дискусії про лідерство, resilience, коучингову культуру та розвиток людей в організаціях.
+                    </p>
+                    <button onclick="document.getElementById('speaker-form').scrollIntoView({behavior: 'smooth'})" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all hover:shadow-lg hover:shadow-amber-500/25">
+                        Залишити заявку
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topics -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Про що ми говоримо</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-600 mb-6">Для бізнес-аудиторій</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Лідерство в умовах невизначеності: як приймати рішення, коли немає правильних відповідей</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Leader as Coach: новий стиль управління для нового часу</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Як будувати культуру, де люди хочуть залишатися</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Resilience: як тримати команду в ресурсі під час тривалого стресу</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Wellbeing, який працює — і це не йога в офісі</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Перше керівництво: як допомогти новим менеджерам не провалитися</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-amber-600 mb-6">Для HR/L&D конференцій</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">ROI коучингу: як рахувати і як доводити цінність</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Коучингова культура: з чого почати і як не зламатися</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">150 коучів в одній команді: як ми будуємо спільноту професіоналів</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Сертифікація ICF: що це означає для бізнесу</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-teal-600 mb-6">Для НГО та impact-івентів</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Як не вигоріти, коли твоя робота — допомагати іншим</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Лідерство без влади: для тих, хто веде через вплив</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-1.5 h-1.5 bg-teal-500 rounded-full mt-2.5 flex-shrink-0"></div>
+                                <span class="text-slate-700">Коучинг у кризі: досвід 5000+ сесій підтримки</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formats -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Формати участі</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 text-center card-hover">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Keynote</h3>
+                        <p class="text-amber-600 font-medium mb-4">20-45 хвилин</p>
+                        <p class="text-slate-600">Надихаючий виступ для великої аудиторії. Конференції, корпоративні івенти, форуми.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 text-center card-hover">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Workshop</h3>
+                        <p class="text-amber-600 font-medium mb-4">2-4 години</p>
+                        <p class="text-slate-600">Практичний формат з інструментами, які учасники заберуть із собою. Для HR-спільнот, корпоративних навчальних днів.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 text-center card-hover">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Панельна дискусія</h3>
+                        <p class="text-amber-600 font-medium mb-4">Модерація</p>
+                        <p class="text-slate-600">Участь у дискусії як експерт або модерація вашої панелі.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Speakers -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-12">Наші спікери</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-slate-50 rounded-2xl p-8">
+                        <div class="flex gap-6">
+                            <div class="w-32 h-32 bg-slate-200 rounded-xl flex-shrink-0 flex items-center justify-center text-slate-400">
+                                <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Ірма Стецько</h3>
+                                <p class="text-amber-600 font-medium mb-3">MCC ICF, співзасновниця Академії</p>
+                                <p class="text-slate-600 text-sm mb-3">Executive leadership, прийняття рішень, лідерство власника бізнесу</p>
+                                <p class="text-slate-500 text-sm">Досвід виступів: бізнес-конференції, корпоративні заходи, HR-форуми</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50 rounded-2xl p-8">
+                        <div class="flex gap-6">
+                            <div class="w-32 h-32 bg-slate-200 rounded-xl flex-shrink-0 flex items-center justify-center text-slate-400">
+                                <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Наталя Кушнаренко</h3>
+                                <p class="text-amber-600 font-medium mb-3">MCC ICF, співзасновниця Академії</p>
+                                <p class="text-slate-600 text-sm mb-3">Coaching culture, leadership development, HR-стратегії</p>
+                                <p class="text-slate-500 text-sm">Досвід виступів: бізнес-конференції, корпоративні заходи, HR-форуми</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="text-slate-600 text-center">
+                    Також можемо запропонувати інших спікерів з команди Академії — залежно від теми та формату вашого івенту.
+                </p>
+            </div>
+        </section>
+
+        <!-- Form -->
+        <section id="speaker-form" class="py-20 bg-slate-800">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-10 text-center">Розкажіть про ваш івент</h2>
+                
+                <form class="space-y-6" onsubmit="handleFormSubmit(event, 'speaker')">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Ім'я *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Організація *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Email *</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Телефон</label>
+                            <input type="tel" class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Назва івенту *</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Дата івенту *</label>
+                            <input type="date" required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Формат *</label>
+                            <select required class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white focus:outline-none focus:border-amber-500">
+                                <option value="">Оберіть формат</option>
+                                <option value="keynote">Keynote</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="panel">Панельна дискусія</option>
+                                <option value="other">Інше</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Бюджет на спікера</label>
+                            <select class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white focus:outline-none focus:border-amber-500">
+                                <option value="">Оберіть варіант</option>
+                                <option value="free">Безкоштовно/волонтерське</option>
+                                <option value="500">До $500</option>
+                                <option value="1500">$500-1500</option>
+                                <option value="1500+">$1500+</option>
+                                <option value="discuss">Обговоримо</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Тема / запит *</label>
+                        <textarea required rows="3" class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500" placeholder="Яку тему або проблему хотіли б висвітлити?"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Аудиторія (хто буде слухати)</label>
+                        <textarea rows="2" class="w-full px-4 py-3 rounded-lg bg-slate-700 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-amber-500" placeholder="Опишіть вашу цільову аудиторію"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                        Надіслати заявку
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="footer" class="bg-slate-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1">
+                    <div class="mb-6">
+                        <span class="text-xl font-bold">Міжнародна Академія</span><br>
+                        <span class="text-amber-500 font-medium">Професійного Коучингу</span>
+                    </div>
+                    <p class="text-slate-400 text-sm">
+                        Системний коучинговий партнер для бізнесу та impact-сектору
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-slate-300">Навігація</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" onclick="showPage('business'); return false;" class="hover:text-white transition-colors">Для бізнесу</a></li>
+                        <li><a href="#" onclick="showPage('ngo'); return false;" class="hover:text-white transition-colors">Для НГО & Impact</a></li>
+                        <li><a href="#" onclick="showPage('speaker'); return false;" class="hover:text-white transition-colors">Запросити спікера</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Про Академію</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-slate-300">Контакти</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li>
+                            <a href="mailto:corporate@coaching-academy.com.ua" class="hover:text-white transition-colors">
+                                corporate@coaching-academy.com.ua
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:+380XXXXXXXXX" class="hover:text-white transition-colors">
+                                +380 XX XXX XX XX
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="hover:text-white transition-colors inline-flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                LinkedIn
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-slate-300">Юридичне</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Політика конфіденційності</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-slate-500 text-sm">
+                        © 2024 Міжнародна Академія Професійного Коучингу. Усі права захищено.
+                    </p>
+                    <p class="text-amber-500 text-sm font-medium">
+                        🏆 Ukrainian Business Award 2024 — Найкраща школа з навчання коучингу в Україні
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md mx-4 text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-800 mb-4">Дякуємо за заявку!</h3>
+            <p class="text-slate-600 mb-6">Ми зв'яжемося з вами протягом одного робочого дня.</p>
+            <button onclick="closeModal()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition-all">
+                Закрити
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById('page-' + pageName).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageName) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update page title and meta
+            updateMeta(pageName);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function updateMeta(pageName) {
+            const titles = {
+                'home': 'Корпоративний коучинг та програми для НГО | Міжнародна Академія Професійного Коучингу',
+                'business': 'Корпоративний коучинг для бізнесу | Executive & Leadership Coaching',
+                'ngo': 'Коучинг для НГО, благодійних фондів та impact-організацій',
+                'speaker': 'Запросити спікера про лідерство та коучинг | Академія Коучингу'
+            };
+            document.title = titles[pageName] || titles['home'];
+        }
+        
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Scroll to footer
+        function scrollToFooter() {
+            document.getElementById('footer').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Form handling
+        function handleFormSubmit(event, formType) {
+            event.preventDefault();
+            // Show success modal
+            document.getElementById('successModal').classList.remove('hidden');
+            document.getElementById('successModal').classList.add('flex');
+            // Reset form
+            event.target.reset();
+        }
+        
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('successModal').classList.remove('flex');
+        }
+        
+        // Close modal on outside click
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Handle browser back/forward
+        window.addEventListener('popstate', function(event) {
+            if (event.state && event.state.page) {
+                showPage(event.state.page);
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set initial state
+            history.replaceState({ page: 'home' }, '', '');
+        });
+    </script>
+
+    <!-- Google Analytics placeholder -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script> -->
+    
+    <!-- Meta Pixel placeholder -->
+    <!-- Meta Pixel Code -->
+</body>
+</html>
